@@ -53,7 +53,7 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 12px;border-rad
 .hs small{font-size:14px;color:var(--mute)}
 .kgs{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 .kg{flex:var(--n) 1 calc(var(--n)*165px);background:light-dark(#e9edf4,#0e1626);border-radius:16px;padding:10px 10px 10px}
-.kg h4{margin:2px 4px 8px;font:600 13px Barlow,sans-serif;color:var(--mute);letter-spacing:.02em}
+.kg h4{margin:2px 6px 10px;font:700 21px/1.1 'Barlow Condensed',sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}.kg h4::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--acc)}
 .kgi{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .kpi .l{font-size:14px;color:var(--mute)}.kpi .v{font:700 32px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
@@ -85,6 +85,12 @@ td a{color:var(--blau2);font-weight:600;text-decoration:none;cursor:pointer}td a
 .cbar{display:inline-block;height:8px;border-radius:4px;background:var(--acc);vertical-align:middle;margin-right:8px}
 .scroll{overflow-x:auto}
 #sess{margin:2px 0 0;font-size:13px;color:#ffffffb0}#sess button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0 0 0 6px}
+ #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#08274B 0%,#0B2457 50%,#26173F 78%,#3E1430 100%)}
+#gate[hidden]{display:none}body.locked{overflow:hidden}
+.gcard{width:min(380px,100%);display:grid;gap:14px;color:#fff;text-align:center}.gcard .logos{justify-content:center;margin-bottom:8px}
+.gcard h2{margin:0;font:700 34px/1.05 'Barlow Condensed',sans-serif}.gcard p{margin:0;color:#ffffffc8}
+#gp{font:16px Barlow,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;text-align:center}
+#gp:focus-visible{outline:3px solid var(--groc);outline-offset:2px}.gcard .lerr{color:#ff9db2}.gcard .btn{justify-content:center;min-height:48px}
 dialog{border:0;border-radius:16px;padding:0;width:min(400px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(8,20,40,.55)}
 #lf{display:grid;gap:14px;padding:22px}#lf h3{margin:0;font:600 24px 'Barlow Condensed',sans-serif}#lf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 #lf input{font:16px Barlow,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -106,7 +112,12 @@ summary{cursor:pointer;font-weight:600}details p{max-width:75ch}
  .stack td{border:0;padding:0;text-align:left;display:flex;flex-direction:column;font-size:15px;font-weight:600}.stack td::before{content:attr(data-l);font-size:12px;font-weight:400;color:var(--mute)}
  .stack td.nm{grid-column:1/-1;font-size:17px}.stack td.nm::before{content:none}.stack .cbar{display:none}
  .hs{text-align:left}.fig{height:260px}.fig.tall{height:290px}table{font-size:13px}#msg{margin-left:0;width:100%}.ttl{border:0;padding:0}.logos img{height:36px}select{min-width:0;width:100%}.bar label{flex:1 1 140px}}
-</style></head><body>
+</style></head><body class="locked">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><form id="gf" class="gcard">
+ <div class="logos"><img alt="FC Barcelona"><i aria-hidden="true"></i><img alt="Legends Global"></div>
+ <h2 id="gt">Panel comercial</h2><p id="gs">Introduce la contraseña para entrar.</p>
+ <input type="password" id="gp" autocomplete="current-password" aria-labelledby="gs" required>
+ <p id="ge" class="lerr" role="alert"></p><button class="btn" type="submit" id="gb">Entrar</button></form></div>
 <header class="top">
  <div class="wrap tophead">
   <div class="brand">
@@ -144,6 +155,7 @@ window.PANEL_CONFIG={
   SUPABASE_URL:'https://nppnaacvivdwwxkokmuu.supabase.co',        // p. ej. 'https://abcdefgh.supabase.co'
   SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wcG5hYWN2aXZkd3d4a29rbXV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzU4MDksImV4cCI6MjExMTk1MTgwOX0.WsmsXEOm5Wyo71TVj1-CCESM_rFZPGmAuppgYJqnvYs',   // p. ej. 'eyJhbGciOi...'
   TABLE:'panel_comercial_datos',
+  ACCESS_PASS_SHA256:'dec48b522e402728ab4e47c0c4f2832e0150a622b0b28ef3eeacae42778c3f74', // huella de la contraseña de acceso al panel
   UPLOAD_PASS_SHA256:'7d35919d302d0ab9aaca7d2a56a410957f532e22d07920e2068681e93f753477' // huella de la contraseña de «Actualizar» (no se guarda la contraseña en claro)
 };
 </script>
@@ -160,7 +172,7 @@ const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 /* ---------- idiomas ---------- */
 const I={
-es:{loc:'es-ES',loginT:'Contraseña para actualizar',email:'Correo',pass:'Contraseña',enter:'Entrar',cancel:'Cancelar',loginErr:'Contraseña incorrecta.',saving:'Guardando en la base de datos…',saved:n=>`Guardado: ${n} registros. Todo el equipo ya ve esta versión.`,logout:'Cerrar sesión',errSave:'No se pudo guardar en la base de datos: ',dbOff:'Base de datos no configurada: se muestran los datos incluidos en el archivo. Rellena SUPABASE_URL y SUPABASE_ANON_KEY.',dbErr:'No se pudo leer la base de datos; se muestran los datos incluidos en el archivo.',noDb:'Configura Supabase para poder actualizar.',title:'Panel comercial',updated:'Actualizado',update:'Actualizar',lang:'Idioma',team:'Equipo',teamTitle:'Equipo comercial',month:'Mes',week:'Semana',W:'S',allHist:'Todo el histórico',allMonth:'Todo el mes',allWeeks:'Todas las semanas',cur:'actual',
+es:{loc:'es-ES',gateS:'Introduce la contraseña para entrar.',gateB:'Entrar',gateE:'Contraseña incorrecta.',loginT:'Contraseña para actualizar',email:'Correo',pass:'Contraseña',enter:'Entrar',cancel:'Cancelar',loginErr:'Contraseña incorrecta.',saving:'Guardando en la base de datos…',saved:n=>`Guardado: ${n} registros. Todo el equipo ya ve esta versión.`,logout:'Cerrar sesión',errSave:'No se pudo guardar en la base de datos: ',dbOff:'Base de datos no configurada: se muestran los datos incluidos en el archivo. Rellena SUPABASE_URL y SUPABASE_ANON_KEY.',dbErr:'No se pudo leer la base de datos; se muestran los datos incluidos en el archivo.',noDb:'Configura Supabase para poder actualizar.',title:'Panel comercial',updated:'Actualizado',update:'Actualizar',lang:'Idioma',team:'Equipo',teamTitle:'Equipo comercial',month:'Mes',week:'Semana',W:'S',allHist:'Todo el histórico',allMonth:'Todo el mes',allWeeks:'Todas las semanas',cur:'actual',
  ML:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],MS:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
  met:{ventas:'Ventas',visitas:'Visitas realizadas',creadas:'Visitas creadas',noshow:'Visitas no show',llamadas:'Llamadas hechas',llamreal:'Llamadas reales',oport:'Oportunidades creadas'},
  chip:{ventas:'Ventas',visitas:'Visitas Hechas',creadas:'Visitas Creadas',noshow:'Visitas No Show',llamadas:'Llamadas Hechas',llamreal:'Llamadas Reales',oport:'Oportunidades'},
@@ -182,7 +194,7 @@ es:{loc:'es-ES',loginT:'Contraseña para actualizar',email:'Correo',pass:'Contra
  nCalls:'Llamadas en espera: la sección aparecerá cuando el Excel incluya una hoja «Llamadas».',nTab:x=>`${x}: sus ventas y asientos cuentan en los totales del equipo, pero no aparece en la clasificación, en los gráficos ni en el número de comerciales.`,
  reading:'Leyendo…',loaded:n=>`Cargado: ${n} registros`,errNo:'No encontré datos reconocibles en el archivo.',errRead:'Error al leer el archivo: ',noLib:'No se pudieron cargar las librerías. Recarga la página.',
  empty:'No hay datos. Pulsa «Actualizar» para subir el Excel.',helpS:'¿Cómo se actualiza?',helpP:'Pulsa «Actualizar», inicia sesión y elige el Excel del informe de Salesforce (PSL Sales – SR Report); también puedes arrastrarlo encima de la página. Los datos se guardan en la base de datos y todo el equipo ve la última versión al abrir el panel.'},
-ca:{loc:'ca-ES',loginT:'Contrasenya per actualitzar',email:'Correu',pass:'Contrasenya',enter:'Entrar',cancel:'Cancel·lar',loginErr:'Contrasenya incorrecta.',saving:'Desant a la base de dades…',saved:n=>`Desat: ${n} registres. Tot l'equip ja veu aquesta versió.`,logout:'Tancar sessió',errSave:'No s\'ha pogut desar a la base de dades: ',dbOff:'Base de dades no configurada: es mostren les dades incloses a l\'arxiu. Omple SUPABASE_URL i SUPABASE_ANON_KEY.',dbErr:'No s\'ha pogut llegir la base de dades; es mostren les dades incloses a l\'arxiu.',noDb:'Configura Supabase per poder actualitzar.',title:'Panell comercial',updated:'Actualitzat',update:'Actualitzar',lang:'Idioma',team:'Equip',teamTitle:'Equip comercial',month:'Mes',week:'Setmana',W:'S',allHist:"Tot l'històric",allMonth:'Tot el mes',allWeeks:'Totes les setmanes',cur:'actual',
+ca:{loc:'ca-ES',gateS:'Introdueix la contrasenya per entrar.',gateB:'Entrar',gateE:'Contrasenya incorrecta.',loginT:'Contrasenya per actualitzar',email:'Correu',pass:'Contrasenya',enter:'Entrar',cancel:'Cancel·lar',loginErr:'Contrasenya incorrecta.',saving:'Desant a la base de dades…',saved:n=>`Desat: ${n} registres. Tot l'equip ja veu aquesta versió.`,logout:'Tancar sessió',errSave:'No s\'ha pogut desar a la base de dades: ',dbOff:'Base de dades no configurada: es mostren les dades incloses a l\'arxiu. Omple SUPABASE_URL i SUPABASE_ANON_KEY.',dbErr:'No s\'ha pogut llegir la base de dades; es mostren les dades incloses a l\'arxiu.',noDb:'Configura Supabase per poder actualitzar.',title:'Panell comercial',updated:'Actualitzat',update:'Actualitzar',lang:'Idioma',team:'Equip',teamTitle:'Equip comercial',month:'Mes',week:'Setmana',W:'S',allHist:"Tot l'històric",allMonth:'Tot el mes',allWeeks:'Totes les setmanes',cur:'actual',
  ML:['Gener','Febrer','Març','Abril','Maig','Juny','Juliol','Agost','Setembre','Octubre','Novembre','Desembre'],MS:['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'],
  met:{ventas:'Vendes',visitas:'Visites realitzades',creadas:'Visites creades',noshow:'Visites no show',llamadas:'Trucades fetes',llamreal:'Trucades reals',oport:'Oportunitats creades'},
  chip:{ventas:'Vendes',visitas:'Visites Fetes',creadas:'Visites Creades',noshow:'Visites No Show',llamadas:'Trucades Fetes',llamreal:'Trucades Reals',oport:'Oportunitats'},
@@ -204,7 +216,7 @@ ca:{loc:'ca-ES',loginT:'Contrasenya per actualitzar',email:'Correu',pass:'Contra
  nCalls:"Trucades en espera: la secció apareixerà quan l'Excel inclogui un full «Llamadas».",nTab:x=>`${x}: les seves vendes i seients compten als totals de l'equip, però no apareix a la classificació, als gràfics ni al nombre de comercials.`,
  reading:'Llegint…',loaded:n=>`Carregat: ${n} registres`,errNo:"No he trobat dades reconeixibles a l'arxiu.",errRead:"Error en llegir l'arxiu: ",noLib:"No s'han pogut carregar les llibreries. Recarrega la pàgina.",
  empty:"No hi ha dades. Clica «Actualitzar» per pujar l'Excel.",helpS:"Com s'actualitza?",helpP:"Clica «Actualitzar», inicia sessió i tria l'Excel de l'informe de Salesforce (PSL Sales – SR Report); també el pots arrossegar a sobre de la pàgina. Les dades es desen a la base de dades i tot l'equip veu l'última versió en obrir el panell."},
-en:{loc:'en-GB',loginT:'Password to update',email:'Email',pass:'Password',enter:'Sign in',cancel:'Cancel',loginErr:'Wrong password.',saving:'Saving to the database…',saved:n=>`Saved: ${n} records. The whole team now sees this version.`,logout:'Sign out',errSave:'Could not save to the database: ',dbOff:'Database not configured: showing the data bundled in the file. Fill in SUPABASE_URL and SUPABASE_ANON_KEY.',dbErr:'Could not read the database; showing the data bundled in the file.',noDb:'Configure Supabase to be able to update.',title:'Sales dashboard',updated:'Updated',update:'Update',lang:'Language',team:'Team',teamTitle:'Sales team',month:'Month',week:'Week',W:'W',allHist:'All time',allMonth:'Whole month',allWeeks:'All weeks',cur:'current',
+en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wrong password.',loginT:'Password to update',email:'Email',pass:'Password',enter:'Sign in',cancel:'Cancel',loginErr:'Wrong password.',saving:'Saving to the database…',saved:n=>`Saved: ${n} records. The whole team now sees this version.`,logout:'Sign out',errSave:'Could not save to the database: ',dbOff:'Database not configured: showing the data bundled in the file. Fill in SUPABASE_URL and SUPABASE_ANON_KEY.',dbErr:'Could not read the database; showing the data bundled in the file.',noDb:'Configure Supabase to be able to update.',title:'Sales dashboard',updated:'Updated',update:'Update',lang:'Language',team:'Team',teamTitle:'Sales team',month:'Month',week:'Week',W:'W',allHist:'All time',allMonth:'Whole month',allWeeks:'All weeks',cur:'current',
  ML:['January','February','March','April','May','June','July','August','September','October','November','December'],MS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  met:{ventas:'Sales',visitas:'Visits held',creadas:'Visits booked',noshow:'No-show visits',llamadas:'Calls made',llamreal:'Real calls',oport:'Opportunities created'},
  chip:{ventas:'Sales',visitas:'Visits Held',creadas:'Visits Booked',noshow:'No-Show Visits',llamadas:'Calls Made',llamreal:'Real Calls',oport:'Opportunities'},
@@ -367,13 +379,13 @@ function opts({legend=false,stacked=false,horiz=false,hl=-1,skip0=false}={}){con
    tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${(c.dataset.lf||nf.format)(horiz?c.parsed.x:c.parsed.y)}`}}},
   scales:horiz?{x:val,y:cat}:{x:cat,y:val}}}
 const line=(label,data,c,o={})=>({label,data,borderColor:c,backgroundColor:c+'1f',pointBackgroundColor:c,fill:o.fill??true,cubicInterpolationMode:'monotone',borderWidth:o.w||2.5,pointRadius:3,pointHoverRadius:5,borderDash:o.dash||[],lf:o.lf});
-function kpi(label,total,ser,per,extra=''){let d='';const si=selIdx(per);
- if(si>=1&&ser[si-1]!=null){const a=ser[si]||0,b=ser[si-1];const ch=b?(a-b)/b:null;d=`<div class="d">${esc(per[si-1].lab)}: ${nf.format(b)}${ch==null?'':` <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${pct(Math.abs(ch))}</span>`}</div>`}
+function kpi(label,total,ser,per,extra='',inv=false){let d='';const si=selIdx(per);
+ if(si>=1&&ser[si-1]!=null){const a=ser[si]||0,b=ser[si-1];const ch=b?(a-b)/b:null;d=`<div class="d">${esc(per[si-1].lab)}: ${nf.format(b)}${ch==null?'':` <span class="${(ch>=0)!==inv?'up':'down'}">${ch>=0?'▲':'▼'} ${pct(Math.abs(ch))}</span>`}</div>`}
  return`<div class="kpi"><div class="l">${label}</div><div class="v">${nf.format(total)}</div>${extra}${d}</div>`}
 function kpiRow(cur,scope,per,curS=cur,scopeS=scope){const T=tot(cur),TS=tot(curS);
  const showW=S.week==='all'&&S.month===wm(today()),cw=r=>+monday(r.d)===+monday(today()),W=showW?tot(scope.filter(cw)):null,WS=showW?tot(scopeS.filter(cw)):null;
  const wl=v=>showW?`<div class="w">${L.thisWeek}: <b>${nf.format(v)}</b></div>`:'';
- const k=m=>kpi(L.met[m],T[m],series(scope,m,per,'n'),per,(m==='noshow'?`<div class="d">${pct(T.noshow/(T.noshow+T.visitas))} ${L.ofVisits}</div>`:'')+wl(W&&W[m]));
+ const k=m=>kpi(L.met[m],T[m],series(scope,m,per,'n'),per,(m==='noshow'?`<div class="d">${pct(T.noshow/(T.noshow+T.visitas))} ${L.ofVisits}</div>`:'')+wl(W&&W[m]),m==='noshow');
  const grp=(t,items)=>items.length?`<section class="kg" style="--n:${items.length}"><h4>${t}</h4><div class="kgi">${items.join('')}</div></section>`:'';
  const sales=[];if(S.hasSeats)sales.push(kpi(L.seats,TS.seats,series(scopeS,'ventas',per,'s'),per,wl(WS&&WS.seats)));
  sales.push(kpi(L.contractsT,TS.ventas,series(scopeS,'ventas',per,'n'),per,wl(WS&&WS.ventas)));
@@ -517,14 +529,22 @@ const themeObs=new MutationObserver(()=>S.recs.length&&render());themeObs.observ
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>S.recs.length&&render());
 
 S.lang=['es','ca','en'].includes(store.get('panelcom-lang'))?store.get('panelcom-lang'):'es';applyLang();
-if(!window.Chart||!window.XLSX){$('#view').innerHTML=`<p class="empty">${L.noLib}</p>`}
-else{Chart.register(HL,LBL);Chart.defaults.font.family='Barlow, system-ui, sans-serif';Chart.defaults.font.size=13;
+function boot(){if(!window.Chart||!window.XLSX){$('#view').innerHTML=`<p class="empty">${L.noLib}</p>`;return}
+Chart.register(HL,LBL);Chart.defaults.font.family='Barlow, system-ui, sans-serif';Chart.defaults.font.size=13;
  (async()=>{let d=null;const init=JSON.parse(document.getElementById('init').textContent);
   try{if(sessionStorage.getItem('panelcom-ok'))user={ok:true}}catch(e){}
   if(sb){
    try{d=await fetchLatest()}catch(e){msg(L.dbErr,true)}}
   else msg(L.dbOff,true);
   d=d||init;setData(d.r.map(unpack),{updated:d.updated,src:d.src,team:d.team})})()}
+/* ---------- acceso ---------- */
+{const imgs=document.querySelectorAll('.top .logos img'),gi=document.querySelectorAll('#gate img');gi[0].src=imgs[0].src;gi[1].src=imgs[1].src;
+ $('#gt').textContent=L.title;$('#gs').textContent=L.gateS;$('#gb').textContent=L.gateB;
+ const open=()=>{$('#gate').hidden=true;document.body.classList.remove('locked');boot()};
+ if(store.get('panelcom-access')===CFG.ACCESS_PASS_SHA256)open();else setTimeout(()=>$('#gp').focus(),50);
+ $('#gf').addEventListener('submit',async e=>{e.preventDefault();const h=await sha256($('#gp').value);
+  if(h!==CFG.ACCESS_PASS_SHA256){$('#ge').textContent=L.gateE;$('#gp').select();return}
+  store.set('panelcom-access',h);$('#gp').value='';open()})}
 }
 </script>
 </body></html>
