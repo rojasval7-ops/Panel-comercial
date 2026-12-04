@@ -52,12 +52,12 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 12px;border-rad
 .hs{text-align:right;margin-left:auto}.hs span{display:block;font-size:14px;color:var(--mute)}
 .hs b{display:block;font:700 clamp(34px,5vw,50px)/1.05 'Barlow Condensed',sans-serif;color:var(--acc);white-space:nowrap}
 .hs small{font-size:14px;color:var(--mute)}
-.kgs{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
-.kg{flex:var(--n) 1 calc(var(--n)*165px);background:light-dark(#e9edf4,#0e1626);border-radius:16px;padding:10px 10px 10px}
+.kgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.kg{background:light-dark(#e9edf4,#0e1626);border-radius:18px;padding:14px}.kg[style*='--n:3']{grid-column:1/-1}
 .kg h4{margin:2px 6px 10px;font:700 21px/1.1 'Barlow Condensed',sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}.kg h4::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--acc)}
-.kgi{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi .l{font-size:14px;color:var(--mute)}.kpi .v{font:700 32px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.kgi{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .l{font-size:15px;color:var(--mute)}.kpi .v{font:700 40px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap;margin:2px 0 4px}
 .kpi .d{font-size:13px;color:var(--mute)}.kpi .w{font-size:13px;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
 .up{color:var(--up)}.down{color:var(--down)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 16px}
@@ -68,7 +68,8 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 12px;border-rad
 .fig{position:relative;height:300px}.fig.sm{height:240px}.fig.tall{height:350px}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .two .panel,.grid .panel{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-bottom:16px}.sec{margin:28px 0 12px;font:700 26px/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;gap:10px}.sec::before{content:'';width:5px;height:24px;border-radius:3px;background:var(--acc)}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g3 .ph{flex-wrap:nowrap}.g3 .ph h3{font-size:21px}.g3 .big{font-size:28px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;font:500 15px Barlow,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--blau);border-color:var(--blau);color:#fff}
@@ -107,7 +108,7 @@ summary{cursor:pointer;font-weight:600}details p{max-width:75ch}
  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tab{padding-inline:10px}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar label{flex:none}.bar label>span{font-size:13px}.fband .bar{padding-block:8px}.bar select{font-size:15px;min-height:46px;padding:0 8px;min-width:0;width:100%}#msg{grid-column:1/-1}
  .hero{padding-top:18px;gap:12px}.panel{padding:14px 12px 10px;border-radius:14px}.panel h3{font-size:21px}
- .kg{flex-basis:100%}.kgi{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.kg[style*='--n:3'] .kgi>:last-child{grid-column:1/-1}.kpi{padding:10px 12px}.kpi .v{font-size:28px}
+ .kgs{grid-template-columns:1fr;gap:12px}.kg{padding:12px}.kpi .v{font-size:32px}.kgi{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}.kg[style*='--n:3'] .kgi>:last-child{grid-column:1/-1}.kpi{padding:12px 14px}
  .grid,.two{gap:12px}.fig.xl{height:420px}.pr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
  .scroll{overflow:visible}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
  .stack td{border:0;padding:0;text-align:left;display:flex;flex-direction:column;font-size:15px;font-weight:600}.stack td::before{content:attr(data-l);font-size:12px;font-weight:400;color:var(--mute)}
@@ -359,7 +360,7 @@ function series(recs,m,per,field,t){const g=gran(),map=new Map();for(const r of 
 function tot(recs){const o={seats:0,s15:0,s30:0,ventas:0,t15:0,t30:0,tx:0,visitas:0,creadas:0,noshow:0,llamadas:0,llamreal:0,oport:0};
  for(const r of recs){if(r.m==='ventas'){o.ventas+=r.n;o.seats+=r.s||0;if(r.t==='15Y'){o.t15+=r.n;o.s15+=r.s||0}else if(r.t==='30Y'){o.t30+=r.n;o.s30+=r.s||0}else o.tx+=r.n}else o[r.m]+=r.n}return o}
 const score=o=>(S.hasSeats?o.seats:o.ventas)+o.ventas/1000;
-const acts=()=>['visitas','creadas','noshow','llamadas','llamreal','oport'].filter(m=>!/^llam/.test(m)||S.hasCalls);
+const acts=()=>['visitas','creadas','noshow','llamadas','llamreal'].filter(m=>!/^llam/.test(m)||S.hasCalls);
 const gl=()=>L.g[gran()];
 
 /* ---------- gráficos ---------- */
@@ -390,7 +391,7 @@ function kpiRow(cur,scope,per,curS=cur,scopeS=scope){const T=tot(cur),TS=tot(cur
  const grp=(t,items)=>items.length?`<section class="kg" style="--n:${items.length}"><h4>${t}</h4><div class="kgi">${items.join('')}</div></section>`:'';
  const sales=[];if(S.hasSeats)sales.push(kpi(L.seats,TS.seats,series(scopeS,'ventas',per,'s'),per,wl(WS&&WS.seats)));
  sales.push(kpi(L.contractsT,TS.ventas,series(scopeS,'ventas',per,'n'),per,wl(WS&&WS.ventas)));
- return`<div class="kgs">${grp(L.gSales,sales)}${grp(L.gVisits,['visitas','creadas','noshow'].map(k))}${S.hasCalls?grp(L.gCalls,['llamadas','llamreal'].map(k)):''}${grp(L.gOpp,[k('oport')])}</div>`}
+ return`<div class="kgs">${grp(L.gSales,sales)}${S.hasCalls?grp(L.gCalls,['llamadas','llamreal'].map(k)):''}${grp(L.gVisits,['visitas','creadas','noshow'].map(k))}</div>`}
 
 /* ---------- vistas ---------- */
 function prodPipe(recs,rep){if(!S.hasProd)return'';
@@ -409,6 +410,7 @@ function renderRep(rep){
  let h=`<section class="hero"><div><p class="who">${L.rep} · ${my>0?L.rank(pos,PP):L.noSalesP(PP)}</p><h2 class="name">${esc(rep)}</h2></div>
   <div class="hs"><span>${S.hasSeats?L.seats:L.sales} · ${SL}</span><b>${nf.format(S.hasSeats?T.seats:T.ventas)}</b><small>${nf.format(T.ventas)} ${L.contracts(T.ventas)} · ${nf.format(T.t30)} × 30Y · ${nf.format(T.t15)} × 15Y</small></div></section>`;
  h+=kpiRow(mine,mineH,per);
+ h+=`<h4 class="sec">${L.gSales}</h4>`;
  h+=`<section class="panel"><h3>${S.hasSeats?L.seatsBy(gl()):L.salesBy(gl())}</h3><p class="sub mb">${S.hasSeats?L.seatsSub:L.salesSub}${hl>=0?' · '+L.hl:''}</p><div class="fig tall"><canvas id="c-v"></canvas></div></section>`;
  h+=`<div class="two"><section class="panel"><h3>${L.termT}</h3><p class="sub mb">${L.termS(gl())}</p><div class="fig"><canvas id="c-t"></canvas></div></section>
   <section class="panel"><h3>${L.split}</h3><p class="sub">${SL}</p>${T.ventas?'<div class="fig sm"><canvas id="c-d"></canvas></div>':`<p class="empty" style="padding:40px 0">${L.noSales}</p>`}<div class="leg">
@@ -416,13 +418,14 @@ function renderRep(rep){
   <div><span><i style="background:#A50044"></i>30Y</span><span>${nf.format(T.t30)} · ${pct(T.t30/T.ventas)}</span></div>
   ${T.tx?`<div><span><i style="background:#9aa7bf"></i>${L.noType}</span><span>${nf.format(T.tx)}</span></div>`:''}</div></section></div>`;
  h+=prodPipe(mine,rep);
- h+='<div class="grid">'+acts().map(m=>{const s=series(mineH,m,per,'n'),v=s.filter(x=>x!=null),best=v.length&&TH[m]?per[s.indexOf(Math.max(...v))]:null;
-  return`<section class="panel"><div class="ph"><div><h3>${L.met[m]}</h3><p class="sub">${L.avg(nf.format(v.length?TH[m]/v.length:0),gl())}${best?` · ${L.best}: ${esc(best.lab)}`:''}</p></div><div style="text-align:right"><span class="big">${nf.format(T[m])}</span><div class="sub">${SL}</div></div></div><div class="fig sm"><canvas id="c-${m}"></canvas></div></section>`}).join('')+'</div>';
+ const chart=m=>{const s=series(mineH,m,per,'n'),v=s.filter(x=>x!=null),best=v.length&&TH[m]?per[s.indexOf(Math.max(...v))]:null;
+  return`<section class="panel"><div class="ph"><div><h3>${L.met[m]}</h3><p class="sub">${L.avg(nf.format(v.length?TH[m]/v.length:0),gl())}${best?` · ${L.best}: ${esc(best.lab)}`:''}</p></div><div style="text-align:right"><span class="big">${nf.format(T[m])}</span><div class="sub">${SL}</div></div></div><div class="fig"><canvas id="c-${m}"></canvas></div></section>`};
+ h+=`<h4 class="sec">${L.gVisits}</h4>`+['visitas','creadas','noshow'].map(chart).join('');
+ if(S.hasCalls)h+=`<h4 class="sec">${L.gCalls}</h4>`+['llamadas','llamreal'].map(chart).join('');
  const R=o=>({ns:o.noshow/(o.noshow+o.visitas),vv:o.ventas/o.visitas,ov:o.ventas/o.oport,lv:o.llamadas/o.creadas,rc:o.llamreal/o.llamadas});const a=R(T),b=R(TT);
  h+=`<section class="panel"><h3>${L.ratT}</h3><p class="sub" style="margin-bottom:14px">${SL}, ${L.ratS}</p><div class="ratios">
   <div><span>${L.rVV}</span><b>${pct(a.vv)}</b><small>${L.teamL}: ${pct(b.vv)}</small></div>
-  <div><span>${L.rOV}</span><b>${pct(a.ov)}</b><small>${L.teamL}: ${pct(b.ov)}</small></div>
-  <div><span>${L.rNS}</span><b>${pct(a.ns)}</b><small>${L.teamL}: ${pct(b.ns)}</small></div>
+    <div><span>${L.rNS}</span><b>${pct(a.ns)}</b><small>${L.teamL}: ${pct(b.ns)}</small></div>
   ${S.hasCalls?`<div><span>${L.rLV}</span><b>${isFinite(a.lv)?nf1.format(a.lv):'—'}</b><small>${L.teamL}: ${isFinite(b.lv)?nf1.format(b.lv):'—'}</small></div><div><span>${L.rRC}</span><b>${pct(a.rc)}</b><small>${L.teamL}: ${pct(b.rc)}</small></div>`:''}</div></section>`;
  $('#view').innerHTML=h;
  const LB=per.map(p=>p.lab);
@@ -438,15 +441,15 @@ function renderTeam(){
   <div class="hs"><span>${S.hasSeats?L.teamSeats:L.teamSales} · ${SL}</span><b>${nf.format(S.hasSeats?TX.seats:TX.ventas)}</b><small>${nf.format(TX.ventas)} ${L.contracts(TX.ventas)} · ${pct(TX.t30/TX.ventas)} 30Y</small></div></section>`;
  h+=kpiRow(all,S.recs.filter(inT),per,allX,S.recs);
  const th=L.th;
- h+=`<section class="panel"><h3>${L.rankT} · ${SL}</h3><p class="sub" style="margin-bottom:8px">${L.rankS}</p><div class="scroll"><table class="stack"><thead><tr><th>${th[0]}</th>${S.hasSeats?`<th>${th[2]}</th>`:''}<th>${th[1]}</th><th>15Y</th><th>30Y</th><th>${th[5]}</th><th>${th[6]}</th><th>${th[7]}</th><th>${th[8]}</th>${S.hasCalls?`<th>${th[9]}</th><th>${th[12]}</th>`:''}<th>${th[10]}</th><th>${th[11]}</th></tr></thead><tbody>
-  ${rows.map(({r,o})=>{const c=(i,v)=>`<td data-l="${esc(th[i])}">${v}</td>`;return`<tr><td class="nm">${S.tabs.includes(r)?`<a data-v="${esc(slug(r))}">${esc(r)}</a>`:esc(r)}</td>${S.hasSeats?c(2,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.seats)}`)+c(1,nf.format(o.ventas)):c(1,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.ventas)}`)}${c(3,nf.format(o.t15))}${c(4,nf.format(o.t30))}${c(5,nf.format(o.visitas))}${c(6,nf.format(o.creadas))}${c(7,nf.format(o.noshow))}${c(8,pct(o.noshow/(o.noshow+o.visitas)))}${S.hasCalls?c(9,nf.format(o.llamadas))+c(12,nf.format(o.llamreal)):''}${c(10,nf.format(o.oport))}${c(11,pct(o.ventas/o.visitas))}</tr>`}).join('')}
+ h+=`<section class="panel"><h3>${L.rankT} · ${SL}</h3><p class="sub" style="margin-bottom:8px">${L.rankS}</p><div class="scroll"><table class="stack"><thead><tr><th>${th[0]}</th>${S.hasSeats?`<th>${th[2]}</th>`:''}<th>${th[1]}</th><th>15Y</th><th>30Y</th><th>${th[5]}</th><th>${th[6]}</th><th>${th[7]}</th><th>${th[8]}</th>${S.hasCalls?`<th>${th[9]}</th><th>${th[12]}</th>`:''}<th>${th[11]}</th></tr></thead><tbody>
+  ${rows.map(({r,o})=>{const c=(i,v)=>`<td data-l="${esc(th[i])}">${v}</td>`;return`<tr><td class="nm">${S.tabs.includes(r)?`<a data-v="${esc(slug(r))}">${esc(r)}</a>`:esc(r)}</td>${S.hasSeats?c(2,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.seats)}`)+c(1,nf.format(o.ventas)):c(1,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.ventas)}`)}${c(3,nf.format(o.t15))}${c(4,nf.format(o.t30))}${c(5,nf.format(o.visitas))}${c(6,nf.format(o.creadas))}${c(7,nf.format(o.noshow))}${c(8,pct(o.noshow/(o.noshow+o.visitas)))}${S.hasCalls?c(9,nf.format(o.llamadas))+c(12,nf.format(o.llamreal)):''}${c(11,pct(o.ventas/o.visitas))}</tr>`}).join('')}
   </tbody></table></div></section>`;
  h+=prodPipe(allX,null);
  h+=`<div class="two"><section class="panel"><h3>${L.trT}</h3><p class="sub mb">${S.hasSeats?L.trSs:L.trS} · ${SL}</p><div class="fig"><canvas id="c-tr"></canvas></div></section>
   <section class="panel"><h3>${L.shT}</h3><p class="sub mb">${S.hasSeats?L.shSs:L.shS} · ${SL}</p>${(S.hasSeats?TT.seats:TT.ventas)?'<div class="fig sm"><canvas id="c-sh"></canvas></div>':`<p class="empty" style="padding:40px 0">${L.noSales}</p>`}</section></div>`;
  h+=`<section class="panel"><h3>${L.funT}</h3><p class="sub mb">${L.funS} · ${SL}</p><div class="fig${innerWidth<600?' xl':''}"><canvas id="c-fun"></canvas></div></section>`;
  h+=`<section class="panel"><div class="ph"><div><h3>${L.cmpT}</h3><p class="sub">${esc(L.cmpS(L.met[S.tm],gl()))}${hl>=0?' · '+L.hl:''}</p></div>
-  <div class="chips">${Object.keys(L.chip).filter(m=>!/^llam/.test(m)||S.hasCalls).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
+  <div class="chips">${Object.keys(L.chip).filter(m=>m!=='oport'&&(!/^llam/.test(m)||S.hasCalls)).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
  $('#view').innerHTML=h;
  const LB=per.map(p=>p.lab),col=r=>RC[reps.indexOf(r)%RC.length];
  mk('c-cmp',{type:'line',data:{labels:LB,datasets:reps.map(r=>line(r,series(S.recs.filter(x=>x.rep===r),S.tm,per,'n'),col(r),{fill:false}))},options:opts({legend:true,hl,skip0:true})});
