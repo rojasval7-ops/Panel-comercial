@@ -187,7 +187,7 @@ es:{loc:'es-ES',gateS:'Introduce la contraseña para entrar.',gateB:'Entrar',gat
  pipeT:'Pipeline abierto',pipeS:'Oportunidades sin firmar por etapa, situación actual',noPipe:'Sin oportunidades abiertas',
  avg:(v,g)=>`Media ${v} por ${g}`,best:'mejor',ratT:'Ratios de conversión',ratS:'comparado con el conjunto del equipo',
  rVV:'Ventas por visita realizada',rOV:'Ventas por oportunidad',rNS:'Tasa de no show',rLV:'Llamadas hechas por visita creada',rRC:'Llamadas reales sobre hechas',teamL:'Equipo',
- cmpT:'Comparativa entre comerciales',cmpS:(m,g)=>`${m} por ${g}, una línea por comercial`,cmpST:(m,g)=>`${m} por ${g}, total del equipo`,cmpTeam:'Todo el equipo',cmpReps:'Por comercial',vM:'Mensual',vW:'Semanal',
+ cmpT:'Data Comercial: Total & Por Persona',cmpS:(m,g)=>`${m} por ${g}, una línea por comercial`,cmpST:(m,g)=>`${m} por ${g}, total del equipo`,cmpTeam:'Todo el equipo',cmpReps:'Por comercial',vM:'Mensual',vW:'Semanal',
  rankT:'Clasificación',rankS:'Ordenado por asientos vendidos. Pulsa un nombre para ver su ficha.',
  th:['Comercial','Contratos','Asientos','15Y','30Y','Visitas','Creadas','No show','% NS','Llam. hechas','Oport.','Venta/visita','Llam. reales'],
  trT:'15Y vs 30Y por comercial',trS:'Nº de ventas de cada tipo',trSs:'Asientos vendidos de cada tipo',shSs:'Cuota de asientos vendidos',shT:'Peso en las ventas',shS:'Cuota de cada comercial',
@@ -209,7 +209,7 @@ ca:{loc:'ca-ES',gateS:'Introdueix la contrasenya per entrar.',gateB:'Entrar',gat
  pipeT:'Pipeline obert',pipeS:'Oportunitats sense signar per etapa, situació actual',noPipe:'Sense oportunitats obertes',
  avg:(v,g)=>`Mitjana ${v} per ${g}`,best:'millor',ratT:'Ràtios de conversió',ratS:"comparat amb el conjunt de l'equip",
  rVV:'Vendes per visita realitzada',rOV:'Vendes per oportunitat',rNS:'Taxa de no show',rLV:'Trucades fetes per visita creada',rRC:'Trucades reals sobre fetes',teamL:'Equip',
- cmpT:'Comparativa entre comercials',cmpS:(m,g)=>`${m} per ${g}, una línia per comercial`,cmpST:(m,g)=>`${m} per ${g}, total de l'equip`,cmpTeam:"Tot l'equip",cmpReps:'Per comercial',vM:'Mensual',vW:'Setmanal',
+ cmpT:'Dades Comercials: Total & Per Persona',cmpS:(m,g)=>`${m} per ${g}, una línia per comercial`,cmpST:(m,g)=>`${m} per ${g}, total de l'equip`,cmpTeam:"Tot l'equip",cmpReps:'Per comercial',vM:'Mensual',vW:'Setmanal',
  rankT:'Classificació',rankS:"Ordenat per seients venuts. Clica un nom per veure'n la fitxa.",
  th:['Comercial','Contractes','Seients','15Y','30Y','Visites','Creades','No show','% NS','Truc. fetes','Oport.','Venda/visita','Truc. reals'],
  trT:'15Y vs 30Y per comercial',trS:'Nombre de vendes de cada tipus',trSs:'Seients venuts de cada tipus',shSs:'Quota de seients venuts',shT:'Pes en les vendes',shS:'Quota de cada comercial',
@@ -231,7 +231,7 @@ en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wro
  pipeT:'Open pipeline',pipeS:'Unsigned opportunities by stage, current status',noPipe:'No open opportunities',
  avg:(v,g)=>`Average ${v} per ${g}`,best:'best',ratT:'Conversion rates',ratS:'compared with the whole team',
  rVV:'Sales per visit held',rOV:'Sales per opportunity',rNS:'No-show rate',rLV:'Calls made per booked visit',rRC:'Real calls out of calls made',teamL:'Team',
- cmpT:'Rep comparison',cmpS:(m,g)=>`${m} by ${g}, one line per rep`,cmpST:(m,g)=>`${m} by ${g}, whole-team total`,cmpTeam:'Whole team',cmpReps:'By rep',vM:'Monthly',vW:'Weekly',
+ cmpT:'Sales Data: Total & Per Person',cmpS:(m,g)=>`${m} by ${g}, one line per rep`,cmpST:(m,g)=>`${m} by ${g}, whole-team total`,cmpTeam:'Whole team',cmpReps:'By rep',vM:'Monthly',vW:'Weekly',
  rankT:'Leaderboard',rankS:'Sorted by seats sold. Click a name to open their page.',
  th:['Rep','Contracts','Seats','15Y','30Y','Visits','Booked','No-show','% NS','Calls made','Opps','Sale/visit','Real calls'],
  trT:'15Y vs 30Y by rep',trS:'Sales of each type',trSs:'Seats sold of each type',shSs:'Share of seats sold',shT:'Share of sales',shS:"Each rep's share",
@@ -442,6 +442,8 @@ function renderTeam(){
  let h=`<section class="hero"><div><p class="who">${esc(L.lead(reps.length,rows[0]&&score(rows[0].o)?rows[0].r:''))}</p><h2 class="name tname">${L.teamTitle}</h2></div>
   <div class="hs"><span>${S.hasSeats?L.teamSeats:L.teamSales} · ${SL}</span><b>${nf.format(S.hasSeats?TX.seats:TX.ventas)}</b><small>${nf.format(TX.ventas)} ${L.contracts(TX.ventas)} · ${pct(TX.t30/TX.ventas)} 30Y</small></div></section>`;
  h+=kpiRow(all,S.recs.filter(inT),per,allX,S.recs);
+ h+=`<section class="panel"><div class="ph"><div><h3>${L.cmpT}</h3><p class="sub">${esc((S.cmp==='team'?L.cmpST:L.cmpS)(cmpLab,L.g[CG]))}${chl>=0?' · '+L.hl:''}</p></div><div class="segs"><div class="seg" role="group">${['team','reps'].map(k=>`<button type="button" data-cmp="${k}" aria-pressed="${S.cmp===k}">${k==='team'?L.cmpTeam:L.cmpReps}</button>`).join('')}</div><div class="seg" role="group">${['m','w'].map(k=>`<button type="button" data-cg="${k}" aria-pressed="${CG===k}">${k==='m'?L.vM:L.vW}</button>`).join('')}</div></div></div><div class="ph">
+  <div class="chips">${Object.keys(L.chip).filter(m=>m!=='oport'&&(!/^llam/.test(m)||S.hasCalls)).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${m==='ventas'&&S.hasSeats?L.seats:L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
  const th=L.th;
  h+=`<section class="panel"><h3>${L.rankT} · ${SL}</h3><p class="sub" style="margin-bottom:8px">${L.rankS}</p><div class="scroll"><table class="stack"><thead><tr><th>${th[0]}</th>${S.hasSeats?`<th>${th[2]}</th>`:''}<th>${th[1]}</th><th>15Y</th><th>30Y</th><th>${th[5]}</th><th>${th[6]}</th><th>${th[7]}</th><th>${th[8]}</th>${S.hasCalls?`<th>${th[9]}</th><th>${th[12]}</th>`:''}<th>${th[11]}</th></tr></thead><tbody>
   ${rows.map(({r,o})=>{const c=(i,v)=>`<td data-l="${esc(th[i])}">${v}</td>`;return`<tr><td class="nm">${S.tabs.includes(r)?`<a data-v="${esc(slug(r))}">${esc(r)}</a>`:esc(r)}</td>${S.hasSeats?c(2,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.seats)}`)+c(1,nf.format(o.ventas)):c(1,`<span class="cbar" style="width:${Math.round(score(o)/top*60)}px"></span>${nf.format(o.ventas)}`)}${c(3,nf.format(o.t15))}${c(4,nf.format(o.t30))}${c(5,nf.format(o.visitas))}${c(6,nf.format(o.creadas))}${c(7,nf.format(o.noshow))}${c(8,pct(o.noshow/(o.noshow+o.visitas)))}${S.hasCalls?c(9,nf.format(o.llamadas))+c(12,nf.format(o.llamreal)):''}${c(11,pct(o.ventas/o.visitas))}</tr>`}).join('')}
@@ -450,8 +452,6 @@ function renderTeam(){
  h+=`<div class="two"><section class="panel"><h3>${L.trT}</h3><p class="sub mb">${S.hasSeats?L.trSs:L.trS} · ${SL}</p><div class="fig"><canvas id="c-tr"></canvas></div></section>
   <section class="panel"><h3>${L.shT}</h3><p class="sub mb">${S.hasSeats?L.shSs:L.shS} · ${SL}</p>${(S.hasSeats?TT.seats:TT.ventas)?'<div class="fig sm"><canvas id="c-sh"></canvas></div>':`<p class="empty" style="padding:40px 0">${L.noSales}</p>`}</section></div>`;
  h+=`<section class="panel"><h3>${L.funT}</h3><p class="sub mb">${L.funS} · ${SL}</p><div class="fig${innerWidth<600?' xl':''}"><canvas id="c-fun"></canvas></div></section>`;
- h+=`<section class="panel"><div class="ph"><div><h3>${L.cmpT}</h3><p class="sub">${esc((S.cmp==='team'?L.cmpST:L.cmpS)(cmpLab,L.g[CG]))}${chl>=0?' · '+L.hl:''}</p></div><div class="segs"><div class="seg" role="group">${['team','reps'].map(k=>`<button type="button" data-cmp="${k}" aria-pressed="${S.cmp===k}">${k==='team'?L.cmpTeam:L.cmpReps}</button>`).join('')}</div><div class="seg" role="group">${['m','w'].map(k=>`<button type="button" data-cg="${k}" aria-pressed="${CG===k}">${k==='m'?L.vM:L.vW}</button>`).join('')}</div></div></div><div class="ph">
-  <div class="chips">${Object.keys(L.chip).filter(m=>m!=='oport'&&(!/^llam/.test(m)||S.hasCalls)).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${m==='ventas'&&S.hasSeats?L.seats:L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
  $('#view').innerHTML=h;
  const LB=per.map(p=>p.lab),col=r=>RC[reps.indexOf(r)%RC.length];
  mk('c-cmp',{type:'line',data:{labels:CP.map(p=>p.lab),datasets:S.cmp==='team'?[line(L.teamL,series(S.recs,S.tm,CP,CF,undefined,CG),'#A50044')]:reps.map(r=>line(r,series(S.recs.filter(x=>x.rep===r),S.tm,CP,CF,undefined,CG),col(r),{fill:false}))},options:opts({legend:S.cmp!=='team',hl:chl,skip0:S.cmp!=='team'})});
