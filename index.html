@@ -70,6 +70,7 @@ select{font:500 16px Barlow,sans-serif;min-height:44px;padding:0 12px;border-rad
 .two .panel,.grid .panel{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-bottom:16px}.sec{margin:28px 0 12px;font:700 26px/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;gap:10px}.sec::before{content:'';width:5px;height:24px;border-radius:3px;background:var(--acc)}
 .grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g3 .ph{flex-wrap:nowrap}.g3 .ph h3{font-size:21px}.g3 .big{font-size:28px}
+.segs{display:flex;gap:8px;flex-wrap:wrap}.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}.seg button{border:0;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;min-height:40px;padding:0 16px;border-radius:9px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--blau);color:#fff}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;font:500 15px Barlow,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--blau);border-color:var(--blau);color:#fff}
@@ -186,7 +187,7 @@ es:{loc:'es-ES',gateS:'Introduce la contraseña para entrar.',gateB:'Entrar',gat
  pipeT:'Pipeline abierto',pipeS:'Oportunidades sin firmar por etapa, situación actual',noPipe:'Sin oportunidades abiertas',
  avg:(v,g)=>`Media ${v} por ${g}`,best:'mejor',ratT:'Ratios de conversión',ratS:'comparado con el conjunto del equipo',
  rVV:'Ventas por visita realizada',rOV:'Ventas por oportunidad',rNS:'Tasa de no show',rLV:'Llamadas hechas por visita creada',rRC:'Llamadas reales sobre hechas',teamL:'Equipo',
- cmpT:'Comparativa entre comerciales',cmpS:(m,g)=>`${m} por ${g}, una línea por comercial`,
+ cmpT:'Comparativa entre comerciales',cmpS:(m,g)=>`${m} por ${g}, una línea por comercial`,cmpST:(m,g)=>`${m} por ${g}, total del equipo`,cmpTeam:'Todo el equipo',cmpReps:'Por comercial',vM:'Mensual',vW:'Semanal',
  rankT:'Clasificación',rankS:'Ordenado por asientos vendidos. Pulsa un nombre para ver su ficha.',
  th:['Comercial','Contratos','Asientos','15Y','30Y','Visitas','Creadas','No show','% NS','Llam. hechas','Oport.','Venta/visita','Llam. reales'],
  trT:'15Y vs 30Y por comercial',trS:'Nº de ventas de cada tipo',trSs:'Asientos vendidos de cada tipo',shSs:'Cuota de asientos vendidos',shT:'Peso en las ventas',shS:'Cuota de cada comercial',
@@ -208,7 +209,7 @@ ca:{loc:'ca-ES',gateS:'Introdueix la contrasenya per entrar.',gateB:'Entrar',gat
  pipeT:'Pipeline obert',pipeS:'Oportunitats sense signar per etapa, situació actual',noPipe:'Sense oportunitats obertes',
  avg:(v,g)=>`Mitjana ${v} per ${g}`,best:'millor',ratT:'Ràtios de conversió',ratS:"comparat amb el conjunt de l'equip",
  rVV:'Vendes per visita realitzada',rOV:'Vendes per oportunitat',rNS:'Taxa de no show',rLV:'Trucades fetes per visita creada',rRC:'Trucades reals sobre fetes',teamL:'Equip',
- cmpT:'Comparativa entre comercials',cmpS:(m,g)=>`${m} per ${g}, una línia per comercial`,
+ cmpT:'Comparativa entre comercials',cmpS:(m,g)=>`${m} per ${g}, una línia per comercial`,cmpST:(m,g)=>`${m} per ${g}, total de l'equip`,cmpTeam:"Tot l'equip",cmpReps:'Per comercial',vM:'Mensual',vW:'Setmanal',
  rankT:'Classificació',rankS:"Ordenat per seients venuts. Clica un nom per veure'n la fitxa.",
  th:['Comercial','Contractes','Seients','15Y','30Y','Visites','Creades','No show','% NS','Truc. fetes','Oport.','Venda/visita','Truc. reals'],
  trT:'15Y vs 30Y per comercial',trS:'Nombre de vendes de cada tipus',trSs:'Seients venuts de cada tipus',shSs:'Quota de seients venuts',shT:'Pes en les vendes',shS:'Quota de cada comercial',
@@ -230,7 +231,7 @@ en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wro
  pipeT:'Open pipeline',pipeS:'Unsigned opportunities by stage, current status',noPipe:'No open opportunities',
  avg:(v,g)=>`Average ${v} per ${g}`,best:'best',ratT:'Conversion rates',ratS:'compared with the whole team',
  rVV:'Sales per visit held',rOV:'Sales per opportunity',rNS:'No-show rate',rLV:'Calls made per booked visit',rRC:'Real calls out of calls made',teamL:'Team',
- cmpT:'Rep comparison',cmpS:(m,g)=>`${m} by ${g}, one line per rep`,
+ cmpT:'Rep comparison',cmpS:(m,g)=>`${m} by ${g}, one line per rep`,cmpST:(m,g)=>`${m} by ${g}, whole-team total`,cmpTeam:'Whole team',cmpReps:'By rep',vM:'Monthly',vW:'Weekly',
  rankT:'Leaderboard',rankS:'Sorted by seats sold. Click a name to open their page.',
  th:['Rep','Contracts','Seats','15Y','30Y','Visits','Booked','No-show','% NS','Calls made','Opps','Sale/visit','Real calls'],
  trT:'15Y vs 30Y by rep',trS:'Sales of each type',trSs:'Seats sold of each type',shSs:'Share of seats sold',shT:'Share of sales',shS:"Each rep's share",
@@ -243,7 +244,7 @@ en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wro
 let L=I.es,nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
 const pct=v=>isFinite(v)?nf1.format(v*100)+' %':'—';
 const RC=['#004D98','#A50044','#D9A400','#1E9E8F','#7A5CC2','#E2641B','#5B7A99','#C2185B','#3C8D2F','#8A6D3B'];
-const S={all:[],recs:[],reps:[],tabs:[],view:'equipo',tm:'ventas',month:null,week:'all',lang:'es',meta:{}};
+const S={cmp:'team',cmpG:null,all:[],recs:[],reps:[],tabs:[],view:'equipo',tm:'ventas',month:null,week:'all',lang:'es',meta:{}};
 let charts=[];
 const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
@@ -355,7 +356,7 @@ const histPer=()=>periods(S.minD,gran()==='m'?plus(monday(S.maxD),3):S.maxD,gran
 const selIdx=per=>S.week!=='all'?per.findIndex(p=>p.k===S.week):S.month!=='all'?per.findIndex(p=>p.k===S.month):-1;
 const selLab=()=>S.week!=='all'?shortLab(new Date(S.week),'w'):S.month!=='all'?shortLab(new Date(Math.floor(S.month/100),S.month%100,1),'m'):L.allHist.toLowerCase();
 function perPhrase(){const t=today();if(S.week!=='all')return S.week===+monday(t)?L.pp.w:L.pp.at(selLab());if(S.month!=='all')return S.month===wm(t)?L.pp.m:L.pp.at(selLab());return L.pp.all}
-function series(recs,m,per,field,t){const g=gran(),map=new Map();for(const r of recs){if(r.m!==m||t!==undefined&&r.t!==t)continue;const k=key(r.d,g);map.set(k,(map.get(k)||0)+(field==='s'?(r.s||0):r.n))}
+function series(recs,m,per,field,t,g=gran()){map=new Map();for(const r of recs){if(r.m!==m||t!==undefined&&r.t!==t)continue;const k=key(r.d,g);map.set(k,(map.get(k)||0)+(field==='s'?(r.s||0):r.n))}
  const f0=S.first[m]?key(S.first[m],g):-Infinity;return per.map(p=>p.k<f0?null:map.get(p.k)||0)}
 function tot(recs){const o={seats:0,s15:0,s30:0,ventas:0,t15:0,t30:0,tx:0,visitas:0,creadas:0,noshow:0,llamadas:0,llamreal:0,oport:0};
  for(const r of recs){if(r.m==='ventas'){o.ventas+=r.n;o.seats+=r.s||0;if(r.t==='15Y'){o.t15+=r.n;o.s15+=r.s||0}else if(r.t==='30Y'){o.t30+=r.n;o.s30+=r.s||0}else o.tx+=r.n}else o[r.m]+=r.n}return o}
@@ -435,6 +436,7 @@ function renderRep(rep){
  for(const m of acts())mk('c-'+m,{type:'line',data:{labels:LB,datasets:[line(L.met[m],series(mineH,m,per,'n'),MC[m])]},options:opts({hl})});
 }
 function renderTeam(){
+ const CG=S.cmpG||gran(),CP=periods(S.minD,CG==='m'?plus(monday(S.maxD),3):S.maxD,CG),chl=CG==='m'?(S.month!=='all'&&S.week==='all'?CP.findIndex(p=>p.k===S.month):-1):(S.week!=='all'?CP.findIndex(p=>p.k===S.week):-1),CF=S.tm==='ventas'&&S.hasSeats?'s':'n',cmpLab=S.tm==='ventas'&&S.hasSeats?L.seats:L.met[S.tm];
  const allX=selRecs(),inT=r=>S.tabs.includes(r.rep),all=allX.filter(inT),per=histPer(),hl=selIdx(per),TT=tot(all),TX=tot(allX),reps=S.tabs,SL=esc(selLab());
  const rows=reps.map(r=>({r,o:tot(all.filter(x=>x.rep===r))})).sort((a,b)=>score(b.o)-score(a.o));const top=Math.max(1,...rows.map(x=>score(x.o)));
  let h=`<section class="hero"><div><p class="who">${esc(L.lead(reps.length,rows[0]&&score(rows[0].o)?rows[0].r:''))}</p><h2 class="name tname">${L.teamTitle}</h2></div>
@@ -448,11 +450,11 @@ function renderTeam(){
  h+=`<div class="two"><section class="panel"><h3>${L.trT}</h3><p class="sub mb">${S.hasSeats?L.trSs:L.trS} · ${SL}</p><div class="fig"><canvas id="c-tr"></canvas></div></section>
   <section class="panel"><h3>${L.shT}</h3><p class="sub mb">${S.hasSeats?L.shSs:L.shS} · ${SL}</p>${(S.hasSeats?TT.seats:TT.ventas)?'<div class="fig sm"><canvas id="c-sh"></canvas></div>':`<p class="empty" style="padding:40px 0">${L.noSales}</p>`}</section></div>`;
  h+=`<section class="panel"><h3>${L.funT}</h3><p class="sub mb">${L.funS} · ${SL}</p><div class="fig${innerWidth<600?' xl':''}"><canvas id="c-fun"></canvas></div></section>`;
- h+=`<section class="panel"><div class="ph"><div><h3>${L.cmpT}</h3><p class="sub">${esc(L.cmpS(L.met[S.tm],gl()))}${hl>=0?' · '+L.hl:''}</p></div>
-  <div class="chips">${Object.keys(L.chip).filter(m=>m!=='oport'&&(!/^llam/.test(m)||S.hasCalls)).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
+ h+=`<section class="panel"><div class="ph"><div><h3>${L.cmpT}</h3><p class="sub">${esc((S.cmp==='team'?L.cmpST:L.cmpS)(cmpLab,L.g[CG]))}${chl>=0?' · '+L.hl:''}</p></div><div class="segs"><div class="seg" role="group">${['team','reps'].map(k=>`<button type="button" data-cmp="${k}" aria-pressed="${S.cmp===k}">${k==='team'?L.cmpTeam:L.cmpReps}</button>`).join('')}</div><div class="seg" role="group">${['m','w'].map(k=>`<button type="button" data-cg="${k}" aria-pressed="${CG===k}">${k==='m'?L.vM:L.vW}</button>`).join('')}</div></div></div><div class="ph">
+  <div class="chips">${Object.keys(L.chip).filter(m=>m!=='oport'&&(!/^llam/.test(m)||S.hasCalls)).map(m=>`<button class="chip" data-tm="${m}" aria-pressed="${m===S.tm}">${m==='ventas'&&S.hasSeats?L.seats:L.chip[m]}</button>`).join('')}</div></div><div class="fig tall"><canvas id="c-cmp"></canvas></div></section>`;
  $('#view').innerHTML=h;
  const LB=per.map(p=>p.lab),col=r=>RC[reps.indexOf(r)%RC.length];
- mk('c-cmp',{type:'line',data:{labels:LB,datasets:reps.map(r=>line(r,series(S.recs.filter(x=>x.rep===r),S.tm,per,'n'),col(r),{fill:false}))},options:opts({legend:true,hl,skip0:true})});
+ mk('c-cmp',{type:'line',data:{labels:CP.map(p=>p.lab),datasets:S.cmp==='team'?[line(L.teamL,series(S.recs,S.tm,CP,CF,undefined,CG),'#A50044')]:reps.map(r=>line(r,series(S.recs.filter(x=>x.rep===r),S.tm,CP,CF,undefined,CG),col(r),{fill:false}))},options:opts({legend:S.cmp!=='team',hl:chl,skip0:S.cmp!=='team'})});
  const RN=rows.map(x=>x.r);
  mk('c-tr',{type:'bar',data:{labels:RN,datasets:[{label:'15Y',data:rows.map(x=>S.hasSeats?x.o.s15:x.o.t15),backgroundColor:'#004D98',borderRadius:4},{label:'30Y',data:rows.map(x=>S.hasSeats?x.o.s30:x.o.t30),backgroundColor:'#A50044',borderRadius:4}]},options:opts({legend:true,stacked:true,horiz:true})});
  mk('c-sh',{type:'doughnut',data:{labels:RN,datasets:[{data:rows.map(x=>S.hasSeats?x.o.seats:x.o.ventas),backgroundColor:RN.map(col),borderColor:css('--card'),borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{lbl:{on:false},legend:{position:innerWidth<600?'bottom':'right',labels:{color:css('--ink'),usePointStyle:true,boxWidth:8,generateLabels:c=>c.data.labels.map((l,i)=>({text:`${l}: ${nf.format(c.data.datasets[0].data[i])}`,fillStyle:c.data.datasets[0].backgroundColor[i],strokeStyle:c.data.datasets[0].backgroundColor[i],fontColor:css('--ink'),pointStyle:'circle',index:i}))}}}}});
@@ -524,9 +526,11 @@ document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.
 document.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),tm=e.target.closest('[data-tm]'),lg=e.target.closest('[data-lang]');
  if(v){if(location.hash.slice(1)===v.dataset.v)route();else location.hash=v.dataset.v;scrollTo({top:0})}
  if(tm){S.tm=tm.dataset.tm;render()}
+ const cm=e.target.closest('[data-cmp]');if(cm){S.cmp=cm.dataset.cmp;render()}
+ const cg=e.target.closest('[data-cg]');if(cg){S.cmpG=cg.dataset.cg;render()}
  if(lg){S.lang=lg.dataset.lang;store.set('panelcom-lang',S.lang);msg('');render()}});
-$('#selM').addEventListener('change',e=>{S.month=e.target.value==='all'?'all':+e.target.value;S.week='all';render()});
-$('#selW').addEventListener('change',e=>{S.week=e.target.value==='all'?'all':+e.target.value;render()});
+$('#selM').addEventListener('change',e=>{S.cmpG=null;S.month=e.target.value==='all'?'all':+e.target.value;S.week='all';render()});
+$('#selW').addEventListener('change',e=>{S.cmpG=null;S.week=e.target.value==='all'?'all':+e.target.value;render()});
 addEventListener('hashchange',route);
 const stk=$('#sticky');addEventListener('scroll',()=>stk.classList.toggle('stuck',stk.getBoundingClientRect().top<=0&&scrollY>0),{passive:true});
 const themeObs=new MutationObserver(()=>S.recs.length&&render());themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
