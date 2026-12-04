@@ -179,7 +179,7 @@ es:{loc:'es-ES',gateS:'Introduce la contraseña para entrar.',gateB:'Entrar',gat
  chip:{ventas:'Ventas',visitas:'Visitas Hechas',creadas:'Visitas Creadas',noshow:'Visitas No Show',llamadas:'Llamadas Hechas',llamreal:'Llamadas Reales',oport:'Oportunidades'},
  seats:'Asientos vendidos',seatsW:'asientos',contracts:n=>n===1?'contrato':'contratos',sales:'Ventas',teamSales:'Ventas del equipo',rep:'Comercial',
  rank:(p,x)=>`${p}.º en ventas ${x}`,noSalesP:x=>`Sin ventas ${x}`,pp:{w:'esta semana',m:'este mes',all:'en todo el histórico',at:l=>`en ${l}`},contractsT:'Contratos firmados',gSales:'Ventas',gVisits:'Visitas',gCalls:'Llamadas',gOpp:'Oportunidades',teamSeats:'Asientos vendidos del equipo',lead:(n,x)=>`${n} comerciales${x?' · lidera '+x:''}`,g:{m:'mes',w:'semana'},
- salesBy:g=>`Ventas por ${g}`,salesSub:'Contratos firmados frente a la media del equipo (línea discontinua)',hl:'en amarillo, el periodo seleccionado',avgTeam:'Media equipo',
+ salesBy:g=>`Ventas por ${g}`,seatsBy:g=>`Asientos vendidos por ${g}`,seatsSub:'Asientos vendidos frente a la media del equipo (línea discontinua)',salesSub:'Contratos firmados frente a la media del equipo (línea discontinua)',hl:'en amarillo, el periodo seleccionado',avgTeam:'Media equipo',
  termT:'Tipo de venta: 15Y vs 30Y',termS:g=>`Nº de ventas por ${g}`,split:'Reparto 15Y / 30Y',noType:'Sin tipo',
  prodT:'Ventas por producto',prodS:'Contratos firmados',seatsP:'(asientos entre paréntesis)',noSales:'Sin ventas en el periodo',
  pipeT:'Pipeline abierto',pipeS:'Oportunidades sin firmar por etapa, situación actual',noPipe:'Sin oportunidades abiertas',
@@ -201,7 +201,7 @@ ca:{loc:'ca-ES',gateS:'Introdueix la contrasenya per entrar.',gateB:'Entrar',gat
  chip:{ventas:'Vendes',visitas:'Visites Fetes',creadas:'Visites Creades',noshow:'Visites No Show',llamadas:'Trucades Fetes',llamreal:'Trucades Reals',oport:'Oportunitats'},
  seats:'Seients venuts',seatsW:'seients',contracts:n=>n===1?'contracte':'contractes',sales:'Vendes',teamSales:"Vendes de l'equip",rep:'Comercial',
  rank:(p,x)=>`${p}a posició en vendes ${x}`,noSalesP:x=>`Sense vendes ${x}`,pp:{w:'aquesta setmana',m:'aquest mes',all:"en tot l'històric",at:l=>`a ${l}`},contractsT:'Contractes signats',gSales:'Vendes',gVisits:'Visites',gCalls:'Trucades',gOpp:'Oportunitats',teamSeats:"Seients venuts de l'equip",lead:(n,x)=>`${n} comercials${x?' · lidera '+x:''}`,g:{m:'mes',w:'setmana'},
- salesBy:g=>`Vendes per ${g}`,salesSub:"Contractes signats davant la mitjana de l'equip (línia discontínua)",hl:'en groc, el període seleccionat',avgTeam:'Mitjana equip',
+ salesBy:g=>`Vendes per ${g}`,seatsBy:g=>`Seients venuts per ${g}`,seatsSub:"Seients venuts davant la mitjana de l'equip (línia discontínua)",salesSub:"Contractes signats davant la mitjana de l'equip (línia discontínua)",hl:'en groc, el període seleccionat',avgTeam:'Mitjana equip',
  termT:'Tipus de venda: 15Y vs 30Y',termS:g=>`Nombre de vendes per ${g}`,split:'Repartiment 15Y / 30Y',noType:'Sense tipus',
  prodT:'Vendes per producte',prodS:'Contractes signats',seatsP:'(seients entre parèntesis)',noSales:'Sense vendes en el període',
  pipeT:'Pipeline obert',pipeS:'Oportunitats sense signar per etapa, situació actual',noPipe:'Sense oportunitats obertes',
@@ -223,7 +223,7 @@ en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wro
  chip:{ventas:'Sales',visitas:'Visits Held',creadas:'Visits Booked',noshow:'No-Show Visits',llamadas:'Calls Made',llamreal:'Real Calls',oport:'Opportunities'},
  seats:'Seats sold',seatsW:'seats',contracts:n=>n===1?'contract':'contracts',sales:'Sales',teamSales:'Team sales',rep:'Sales rep',
  rank:(p,x)=>`#${p} in sales ${x}`,noSalesP:x=>`No sales ${x}`,pp:{w:'this week',m:'this month',all:'all time',at:l=>`in ${l}`},contractsT:'Signed contracts',gSales:'Sales',gVisits:'Visits',gCalls:'Calls',gOpp:'Opportunities',teamSeats:'Team seats sold',lead:(n,x)=>`${n} reps${x?' · '+x+' leads':''}`,g:{m:'month',w:'week'},
- salesBy:g=>`Sales by ${g}`,salesSub:'Signed contracts vs team average (dashed line)',hl:'selected period in yellow',avgTeam:'Team average',
+ salesBy:g=>`Sales by ${g}`,seatsBy:g=>`Seats sold by ${g}`,seatsSub:'Seats sold vs team average (dashed line)',salesSub:'Signed contracts vs team average (dashed line)',hl:'selected period in yellow',avgTeam:'Team average',
  termT:'Sale type: 15Y vs 30Y',termS:g=>`Sales per ${g}`,split:'15Y / 30Y split',noType:'No type',
  prodT:'Sales by product',prodS:'Signed contracts',seatsP:'(seats in brackets)',noSales:'No sales in this period',
  pipeT:'Open pipeline',pipeS:'Unsigned opportunities by stage, current status',noPipe:'No open opportunities',
@@ -409,7 +409,7 @@ function renderRep(rep){
  let h=`<section class="hero"><div><p class="who">${L.rep} · ${my>0?L.rank(pos,PP):L.noSalesP(PP)}</p><h2 class="name">${esc(rep)}</h2></div>
   <div class="hs"><span>${S.hasSeats?L.seats:L.sales} · ${SL}</span><b>${nf.format(S.hasSeats?T.seats:T.ventas)}</b><small>${nf.format(T.ventas)} ${L.contracts(T.ventas)} · ${nf.format(T.t30)} × 30Y · ${nf.format(T.t15)} × 15Y</small></div></section>`;
  h+=kpiRow(mine,mineH,per);
- h+=`<section class="panel"><h3>${L.salesBy(gl())}</h3><p class="sub mb">${L.salesSub}${hl>=0?' · '+L.hl:''}</p><div class="fig tall"><canvas id="c-v"></canvas></div></section>`;
+ h+=`<section class="panel"><h3>${S.hasSeats?L.seatsBy(gl()):L.salesBy(gl())}</h3><p class="sub mb">${S.hasSeats?L.seatsSub:L.salesSub}${hl>=0?' · '+L.hl:''}</p><div class="fig tall"><canvas id="c-v"></canvas></div></section>`;
  h+=`<div class="two"><section class="panel"><h3>${L.termT}</h3><p class="sub mb">${L.termS(gl())}</p><div class="fig"><canvas id="c-t"></canvas></div></section>
   <section class="panel"><h3>${L.split}</h3><p class="sub">${SL}</p>${T.ventas?'<div class="fig sm"><canvas id="c-d"></canvas></div>':`<p class="empty" style="padding:40px 0">${L.noSales}</p>`}<div class="leg">
   <div><span><i style="background:#004D98"></i>15Y</span><span>${nf.format(T.t15)} · ${pct(T.t15/T.ventas)}</span></div>
@@ -426,7 +426,7 @@ function renderRep(rep){
   ${S.hasCalls?`<div><span>${L.rLV}</span><b>${isFinite(a.lv)?nf1.format(a.lv):'—'}</b><small>${L.teamL}: ${isFinite(b.lv)?nf1.format(b.lv):'—'}</small></div><div><span>${L.rRC}</span><b>${pct(a.rc)}</b><small>${L.teamL}: ${pct(b.rc)}</small></div>`:''}</div></section>`;
  $('#view').innerHTML=h;
  const LB=per.map(p=>p.lab);
- mk('c-v',{type:'line',data:{labels:LB,datasets:[line(rep,series(mineH,'ventas',per,'n'),'#A50044'),line(L.avgTeam,series(S.recs.filter(r=>S.tabs.includes(r.rep)),'ventas',per,'n').map(v=>v==null?null:v/n),'#7d8aa0',{fill:false,dash:[6,5],w:2,lf:v=>nf1.format(v)})]},options:opts({legend:true,hl})});
+ mk('c-v',{type:'line',data:{labels:LB,datasets:[line(rep,series(mineH,'ventas',per,S.hasSeats?'s':'n'),'#A50044'),line(L.avgTeam,series(S.recs.filter(r=>S.tabs.includes(r.rep)),'ventas',per,S.hasSeats?'s':'n').map(v=>v==null?null:v/n),'#7d8aa0',{fill:false,dash:[6,5],w:2,lf:v=>nf1.format(v)})]},options:opts({legend:true,hl})});
  mk('c-t',{type:'bar',data:{labels:LB,datasets:[{label:'15Y',data:series(mineH,'ventas',per,'n','15Y'),backgroundColor:'#004D98',borderRadius:4},{label:'30Y',data:series(mineH,'ventas',per,'n','30Y'),backgroundColor:'#A50044',borderRadius:4},...(TH.tx?[{label:L.noType,data:series(mineH,'ventas',per,'n',null),backgroundColor:'#9aa7bf'}]:[])]},options:opts({legend:true,stacked:true,hl})});
  mk('c-d',{type:'doughnut',data:{labels:['15Y','30Y',L.noType],datasets:[{data:[T.t15,T.t30,T.tx],backgroundColor:['#004D98','#A50044','#9aa7bf'],borderColor:css('--card'),borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},lbl:{on:false}}}});
  for(const m of acts())mk('c-'+m,{type:'line',data:{labels:LB,datasets:[line(L.met[m],series(mineH,m,per,'n'),MC[m])]},options:opts({hl})});
