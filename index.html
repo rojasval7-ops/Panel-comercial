@@ -264,7 +264,7 @@ en:{loc:'en-GB',gateS:'Enter the password to get in.',gateB:'Sign in',gateE:'Wro
 let L=I.es,nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
 const pct=v=>isFinite(v)?nf1.format(v*100)+' %':'—';
 const RC=['#004D98','#A50044','#D9A400','#1E9E8F','#7A5CC2','#E2641B','#5B7A99','#C2185B','#3C8D2F','#8A6D3B'];
-const S={cmp:'team',cmpG:null,rtm:'ventas',rG:null,all:[],recs:[],reps:[],tabs:[],view:'equipo',tm:'ventas',month:null,week:'all',lang:'es',meta:{}};
+const S={cmp:'team',cmpG:'w',rtm:'ventas',rG:null,all:[],recs:[],reps:[],tabs:[],view:'equipo',tm:'ventas',month:null,week:'all',lang:'es',meta:{}};
 let charts=[];
 const probe=document.createElement('span');probe.style.display='none';document.body.append(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
@@ -366,7 +366,7 @@ function setData(all,meta){
  S.minD=S.recs[0]?.d;S.maxD=t;S.first={};for(const r of S.recs)if(!S.first[r.m])S.first[r.m]=r.d;
  S.hasSeats=S.recs.some(r=>r.m==='ventas'&&r.s>0);S.hasCalls=S.recs.some(r=>r.m==='llamadas');S.hasProd=S.recs.some(r=>r.p);
  if(/^llam/.test(S.tm)&&!S.hasCalls)S.tm='ventas';
- S.month=wm(t);S.week=+monday(t);
+ S.month=wm(t);S.week='all';
  route()}
 
 /* ---------- agregados ---------- */
@@ -556,8 +556,8 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),tm=e.
  const rt=e.target.closest('[data-rtm]');if(rt){S.rtm=rt.dataset.rtm;render()}
  const rg=e.target.closest('[data-rg]');if(rg){S.rG=rg.dataset.rg;render()}
  if(lg){S.lang=lg.dataset.lang;store.set('panelcom-lang',S.lang);msg('');render()}});
-$('#selM').addEventListener('change',e=>{e.target.blur();S.cmpG=null;S.rG=null;S.month=e.target.value==='all'?'all':+e.target.value;S.week='all';render()});
-$('#selW').addEventListener('change',e=>{e.target.blur();S.cmpG=null;S.rG=null;S.week=e.target.value==='all'?'all':+e.target.value;render()});
+$('#selM').addEventListener('change',e=>{e.target.blur();S.cmpG='w';S.rG=null;S.month=e.target.value==='all'?'all':+e.target.value;S.week='all';render()});
+$('#selW').addEventListener('change',e=>{e.target.blur();S.cmpG='w';S.rG=null;S.week=e.target.value==='all'?'all':+e.target.value;render()});
 addEventListener('hashchange',route);
 function tick(){const d=new Date(),dt=new Intl.DateTimeFormat(L.loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d),hm=new Intl.DateTimeFormat(L.loc,{hour:'2-digit',minute:'2-digit'}).format(d);$('#clock').innerHTML=`${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}<b>${esc(hm)}</b>`}
 tick();setInterval(tick,15000);
@@ -568,7 +568,7 @@ addEventListener('scroll',placeF,{passive:true});addEventListener('resize',place
 const themeObs=new MutationObserver(()=>S.recs.length&&render());themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>S.recs.length&&render());
 
-S.lang=['es','ca','en'].includes(store.get('panelcom-lang'))?store.get('panelcom-lang'):'es';applyLang();
+S.lang='es';applyLang();
 function boot(){if(!window.Chart||!window.XLSX){$('#view').innerHTML=`<p class="empty">${L.noLib}</p>`;return}
 Chart.register(HL,LBL);Chart.defaults.font.family='Barlow, system-ui, sans-serif';Chart.defaults.font.size=13;
  (async()=>{let d=null;const init=JSON.parse(document.getElementById('init').textContent);
